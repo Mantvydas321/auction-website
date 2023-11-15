@@ -2,34 +2,63 @@
 
 ## Technical Requirements
 
-### Technologies used
-1. Explain what programming language, framework, architecture, database you have chosen to use and why?
-- For this task i used C#, html, CSS for my programming languages.
-- The framework i used is .NET core.
-- The architecture i used is MVVM(Model-View-ViewModel).
-- The database i used is Microsoft Sql server. 
-- I chose to use all of these because i have the most knowledge in all of these things.
-### Storing login credentials 
-2. Explain how authentication and authorization is going to work and why? Are you going to store login credentials yourself or use an identity server? if you are storing login credentials, how are they stored?
-- Authentication i am making myself by making my own log in page and authenticating the person with cookies and the password i will store with hashing salt and pepper. Without loging in you will not see the pages New auction.
-3. Describe your database schema.
-- The main table is the auction table. An auction hes exactly one user, one or more bids and one or more images.  User credentials are stored in the user table as a password hash and a salt. 
+### Technologies Used
+
+**Programming Languages**: C#, HTML, CSS 
+
+**Frameworks**: .NET Core, ASP.NET Core, Razor Pages, Entity Framework Core
+
+**Architectures**: MVVM(Model-View-ViewModel)
+
+**Database**: Microsoft SQL Server, Entity Framework Core
+
+**Justification**: I chosen to use these technologies because i have the most knowledge in these technologies 
+and I think they are the best for this project.
+
+### Authentication and Authorization
+
+I am implementing authentication and authorization myself.
+
+I am using cookies to authenticate the user and I am using hashing with salt and pepper to store the password in the database.
+
+I am using authorization to make sure that only the user that created the auction can edit it and only the user that won the auction
+can see the contact details of the seller and the seller can only see the contact details of the winner.
+
+
+### Database Schema
+
 ![AuctionWebsiteDatabase.jpg](AuctionWebsiteDatabase.jpg)
-4. Are you going to use an ORM (entity framework)?
-- Yes im using ORM which is Entity franework core.
+
+The main table of the database is the auction table.
+An auction has exactly one user, one or more bids, and one or more images. 
+User credentials are stored in the user table as a password hash and a salt. 
+
+I am using entity framework core as an ORM to access the database.
 
 
-## Aplication overview
+## Functional requirements
 
-This aplication should list all of the auctions on the frontpage. If there are no auctions you can click the New auction button where you will be redirected to another page and will be able to add all the info about the auction and then submit it and it will appear in the frontpage. But to get on the New auction page you have to register an account and login. As well as you can click on the auction and it will show u all of its information and you can bid on it. You can also sort by category and go into a dropdown on the top to filter your own auctions, auctions you have won or all auctions.
+### Overview
 
-## New auction
+But to get on the New auction page you have to register an account and login.
+
+The front page should list all auctions on the site. Auctions can be filtered based on category, type: all auctions, my auctions, won auctions.
+
+The user can click the "New auction" to be redirected to the "Create auction" page where they 
+register information about the item they want to sell and can create a new auction.
+
+The user can also clik on an existing to show information about the item. The user can also bid on the auction of its not done.
+
+### New Auction Page 
 
 #### Functionality
 
 This page should contain a form for submitting a new auction to our auction application.
+
 The page should save the submitted auction to the database when the user clicks the "submit" button.
-When image is first uploaded its not connected to a specific auction because the auction you're creating does not exist yet. We keep track of uploaded images using hidden form fields. We only support png images.
+
+When image is first uploaded its not connected to a specific auction because the auction you're creating does not exist yet.
+We keep track of uploaded images using hidden form fields. We only support png images.
 
 #### URL
 
@@ -49,27 +78,33 @@ The page should look like this:
 
 The form should have the following fields:
 
-1. Tittle
+1. Title
    - Should accept text (single line)
    - Should be required
    - Should validate that the input is between 1 and 100 characters long
 2. Category
    - Should be written as markdown list
    - Should be required
-   - Should be one of cars, Furniture and interior, 
-    equipment for cars, boats and motorbikes, clothing, cosmetics and accessories, newly used mobile phones
+   - Should be one of 
+     - cars
+     - Furniture and interior
+     - Equipment for cars
+     - Boats and Motorbikes
+     - Clothing
+     - Cosmetics and accessories
+     - Newly used mobile phones
 3. Description
    - Should accept textarea (Multi line)
    - Should be optional
 4. End time and date
-   - Should be a DateTime
+   - Should be DateTime
    - Should be required
-   - Should validate that the DateTime is in the future and minimum 1 hour into the future
+   - Should validate that the time is minimum 1 hour into the future
 5. Reserve price
    - Should accept an integer number
    - Should be required
    - Should use currency NOK (Norwegian krone)
-   - Should validate that the number is atleast 1
+   - Should validate that the number is at least 1
 6. Upload image
    - Should accept a uploaded file (HINT: `<input type="file">`)
    - Should be optional
@@ -78,13 +113,14 @@ The form should have the following fields:
    - Should be a button
    - Should submit the form
 
-## Auction List
+### Auction List Page
 
 #### Functionality
 
-This page should list all the auctions along with their time limit and all the information of the auction itself. The page should read submitted auctions from the database.
+This page should list all the auctions along with their time limit and all the information of the auction itself.
+The page should read submitted auctions from the database.
 
-If there is no bid put in then the Highest bid: should say N/A.
+If there is no bid put in then the Highest bid: should display N/A.
 
 The page should have an "New Auctions" button which navigates to the "New Auctions Page".
 
@@ -105,11 +141,13 @@ The page should look like this:
 
 ![AuctionList.jpg](AuctionList.jpg)
 
-## Auction Page
+### Auction Page
 
 #### Functionality
 
-This page should let users view a auction and submit a bid for the auction. The page should read submitted information about the auction from the database. Which auction to show is determined by the `auction-id` in the URL.
+This page should let users view a auction and submit a bid for the auction.
+The page should read submitted information about the auction from the database.
+Which auction to show is determined by the `auction-id` in the URL.
 
 #### URL
 
@@ -138,12 +176,12 @@ The form should have the following fields:
    - Should be a button
    - Should submit the form
 
-
-## Login Page
+### Login Page
 
 #### Functionality
 
-This page should let users write in their username and password that they made in the register page to login.If they do not have an account they can click on the reigister button and will be redirected to the register page.
+This page should let users write in their username and password that they made in the register page to login.
+If they do not have an account they can click on the register button and will be redirected to the register page.
 
 #### URL
 
@@ -178,11 +216,16 @@ The form should have the following fields:
    - Should be a button
    - Should redirect you to the register page
 
-## Register Page
+### Register Page
 
 #### Functionality
 
-This page should let users write their username password name email and phone number. Then when they click the register button they will be allowed to go to the login page and login. When they click the register button all the information will be saved to the database and the password will be saved using hashing with salt and pepper.
+This page should let users write their username password name email and phone number.
+
+Then when they click the register button they will be allowed to go to the login page and login.
+
+When they click the register button all the information will be saved to the database and the password
+will be saved using hashing with salt and pepper.
 
 #### URL
 
@@ -227,11 +270,13 @@ The form should have the following fields:
    - Should submit and save everything in the database
 
 
-## Completed auction Page
+### Completed Auction Page
 
 #### Functionality
 
-This page should let users see that the auction is completed and who won the auction. The contact details for winner or seller should only be shown if you are the winnder or seller
+This page should let users see that the auction is completed and who won the auction.
+The contact details for winner or seller should only be shown if you are the winner or seller
+
 #### URL
 
 The page should have the following URL:
@@ -245,11 +290,13 @@ The page should look like this:
 ![AuctionCompleted.jpg](AuctionCompleted.jpg)
 
 
-### Won auctions page / My auctions page 
+### Won Auctions page / My Auctions page 
 
 #### Functionality
 
-Won auctions page should show a list of all the auctions the current user has won. The my auctions page should show all of the auctions the current user has created.
+Won auctions page should show a list of all the auctions the current user has won.
+The my auctions page should show all of the auctions the current user has created.
+
 #### URL
 
 The page should have the following URL:
