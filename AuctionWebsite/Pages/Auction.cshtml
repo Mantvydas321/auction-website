@@ -1,0 +1,74 @@
+﻿@page "/auction/{id}"
+@model AuctionWebsite.Pages.AuctionModel
+@using Database
+@using Helpers
+
+<div class="border border-dark m-2 p-2">
+
+	<div class=" container">
+		<div class="row">
+			<div class="col">
+				<p><b>Tittle: </b>@Model.Auction.Title </p>
+				<p><b>Category: </b>@Model.Auction.Category</p>
+				<p><b>Description: </b>@Model.Auction.Description</p>
+				<p><b>Highest bid: </b>@Model.Auction.MaxBid</p>
+				<p><b>Number of bids: </b> @Model.Auction.Bids.Count</p>
+				<p><b>Users: </b>@Model.Auction.User.Name</p>
+				<p><b>Reserve price:</b>@Model.Auction.ReservePrice</p>
+			</div>
+			@if (Model.Auction.Images.Count > 0)
+			{
+				<div id="carousel" class="col carousel slide carousel-dark" data-bs-interval="false">
+					<div class="carousel-inner">
+						@foreach (var imageEntry in IndexedEntry<ImageEntity>.IndexList(Model.Auction.Images))
+						{
+							<div class='@Util.AppendActive("col carousel-item", imageEntry.Index == 0)'>
+								<img class="d-block w-100 image" src="/image/@imageEntry.Value.Id" />
+							</div>
+						}
+					</div>
+					<button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+						<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+						<span class="visually-hidden">Previous</span>
+					</button>
+					<button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+						<span class="carousel-control-next-icon" aria-hidden="true"></span>
+						<span class="visually-hidden">Next</span>
+					</button>
+				</div>
+			}
+		</div>
+	</div>
+</div>
+@foreach (var bids in Model.Auction.Bids)
+{
+	<div class="border border-dark m-2 p-2">
+		<div class="row">
+			<p><b>@bids.User.Username</b></p>
+			<div class="col">
+				<p>@bids.Amount</p>
+			</div>
+		</div>
+	</div>
+}
+<form method="post">
+	<div class="border border-dark m-2 p-2">
+		<div class="container">
+			<div class="row">
+				<div class="col">
+					<p><b>Place Bid</b></p>
+				</div>
+			</div>
+			<div class="row">
+				<label class="col-1 col-form-label"><b>Bid:</b></label>
+				<div class="col-3 me-auto">
+					<input type="text" class="form-control" name="Amount">
+				</div>
+				@Html.ValidationMessage("Amount")
+			</div>
+			<div class="col-auto">
+				<button type="submit" class="btn btn-primary">Submit</button>
+			</div>
+		</div>
+	</div>
+</form>

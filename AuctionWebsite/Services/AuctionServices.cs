@@ -6,26 +6,92 @@ namespace AuctionWebsite.Services;
 public class AuctionServices : IAuctionServices
 {
 	private readonly DatabaseContext _context;
+	private readonly ILogger<AuctionServices> _logger;
 
-	public AuctionServices(DatabaseContext context)
+	public AuctionServices(DatabaseContext context, ILogger<AuctionServices> logger)
 	{
 		_context = context;
+		_logger = logger;
 	}
-
-	public void Create(string title, int category, string description, DateTime endtime, decimal ReservePrice)
+	
+	public AuctionEntity? GetById(int id)
+	{
+		return _context.Auctions
+			.AsNoTracking()
+			.AsSplitQuery()
+			.Include(e => e.User)
+			.Include(e => e.Bids!)
+			.Include(e => e.Images)
+			.ThenInclude(e => e.User)
+			.FirstOrDefault(a => a.Id == id);
+	}
+	
+	public void Create(string title, int category, string description, DateTime endtime, decimal reservePrice, int userId, List<byte[]> images)
 	{
 		AuctionEntity entity = new AuctionEntity();
 		entity.Title = title;
 		entity.Category = category;
 		entity.Description = description;
 		entity.EndTime = endtime;
-		entity.ReservePrice = ReservePrice;
+		entity.ReservePrice = reservePrice;
+		entity.UserId = userId;
 		_context.Auctions.Add(entity);
 		_context.SaveChanges();
+		foreach (var image in images)
+		{
+			ImageEntity imageEntity = new ImageEntity();
+			imageEntity.Image = image;
+			imageEntity.UserId = userId;
+			imageEntity.AuctionId = entity.Id;
+			entity.Images!.Add(imageEntity);
+		}
+		_context.SaveChanges();
+		_logger.LogInformation("images actionService{}", images.Count);
 	}
 
-	public List<AuctionEntity> GetAll() 
-	{ 
-		return _context.Auctions.ToList();
+	public List<AuctionEntity> GetAll(int? categoryId)
+	{
+		var query = _context.Auctions
+			.AsNoTracking()
+			.AsSplitQuery()
+			.Include(e => e.User)
+			.Include(e => e.Bids)
+			.Include(e => e.Images)
+			.AsQueryable();
+
+		if (categoryId != null)
+		{
+			query = query.Where(e => e.Category == categoryId);
+		}
+
+		return query.ToList();
+	}
+
+	public List<AuctionEntity> GetAllByUserId(int userId, int? categoryId)
+	{
+		var query = _context.Auctions
+			.AsNoTracking()
+			.AsSplitQuery()
+			.Include(e => e.User)
+			.Include(e => e.Bids)
+			.Include(e => e.Images)
+			.Where(e => e.UserId == userId)
+			.AsQueryable();
+
+		if (categoryId != null)
+		{
+			query = query.Where(e => e.Category == categoryId);
+		}
+
+		return query.ToList();
+
+	}
+
+	public ImageEntity? GetImageById(int id)
+	{
+		return _context.Image
+			.AsNoTracking()
+			.AsSplitQuery()
+			.FirstOrDefault(a => a.Id == id);
 	}
 }

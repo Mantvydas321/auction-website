@@ -2,6 +2,7 @@ using AuctionWebsite.Database;
 using AuctionWebsite.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,9 +11,11 @@ builder.Services.AddDbContext<DatabaseContext>(options =>
 );
 
 // Add services to the container.
+builder.Services.AddControllers();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddTransient<IAuctionServices, AuctionServices>();
 builder.Services.AddTransient<IUserService, UserService>();
+builder.Services.AddTransient<IBidService, BidService>();
 
 
 // Add Authentication
@@ -26,6 +29,8 @@ builder.Services
 	});
 
 builder.Services.AddRazorPages(opts => {
+	opts.Conventions.AuthorizePage("/newauction");
+	opts.Conventions.AuthorizePage("/myauctions");
 	opts.Conventions.AllowAnonymousToPage("/login");
 	opts.Conventions.AllowAnonymousToPage("/logout");
 	opts.Conventions.AllowAnonymousToPage("/access-denied");
@@ -52,6 +57,8 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.MapControllers();
 
 app.MapRazorPages();
 

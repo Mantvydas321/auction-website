@@ -7,43 +7,48 @@
 	<form method="post">
 		<div class="border border-dark m-2 p-2 login-container">
 			<div class="row">
-				<div class="col-2">
+				<div class="col-2 mt-3">
 					<label class="form-label"><b>Username</b></label>
 				</div>
-				<div class="col">
+				<div class="col mt-3">
 					<input type="text" class="form-control" name="Username">
+					@Html.ValidationMessage("Username")
 				</div>
 			</div>
 			<div class="row">
-				<div class="col-2">
+				<div class="col-2 mt-3">
 					<label class="form-label"><b>Password: </b></label>
 				</div>
-				<div class="col">
+				<div class="col mt-3">
 					<input type="password" class="form-control" name="Password">
+					@Html.ValidationMessage("Password")
 				</div>
 			</div>
 			<div class="row">
-				<div class="col-2">
+				<div class="col-2 mt-3">
 					<label class="form-label"><b>Name: </b></label>
 				</div>
-				<div class="col">
+				<div class="col mt-3">
 					<input type="text" class="form-control" name="Name">
+					@Html.ValidationMessage("Name")
 				</div>
 			</div>
 			<div class="row">
-				<div class="col-2">
+				<div class="col-2 mt-3">
 					<label class="form-label"><b>Email: </b></label>
 				</div>
-				<div class="col">
+				<div class="col mt-3">
 					<input type="email" class="form-control" name="Email">
+					@Html.ValidationMessage("Email")
 				</div>
 			</div>
 			<div class="row">
-				<div class="col-2">
+				<div class="col-2 mt-3">
 					<label class="form-label"><b>Phone number: </b></label>
 				</div>
-				<div class="col">
+				<div class="col mt-3">
 					<input type="text" class="form-control" name="PhoneNumber">
+					@Html.ValidationMessage("PhoneNumber")
 				</div>
 			</div>
 			<div class="col">

@@ -1,0 +1,11 @@
+﻿.restaurantLink {
+    all: unset;
+    cursor: pointer;
+}
+.auction-row {
+    cursor: pointer;
+}
+
+.hidden{
+    display: none;
+}

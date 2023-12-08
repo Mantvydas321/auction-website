@@ -20,29 +20,38 @@ public class RegisterModel : PageModel
 
 	[BindProperty]
 	[Required]
+	[MinLength(8)]
+	[MaxLength(16)]
 	public string Username { get; set; }
 
 	[BindProperty]
 	[Required]
+	[MinLength(8)]
+	[MaxLength(16)]
 	public string Password { get; set; }
 
 	[BindProperty]
 	[Required]
+	[MinLength(1)]
+	[MaxLength(50)]
 	public string Name { get; set; }
 
 	[BindProperty]
 	[Required]
+	[EmailAddress]
 	public string Email { get; set; }
 
 	[BindProperty]
 	[Required]
+	[MinLength(8)]
+	[MaxLength(9)]
 	public string PhoneNumber { get; set; }
 
 	public async Task<IActionResult> OnPostAsync()
 	{
 		if(!ModelState.IsValid)
 		{
-			return BadRequest();
+			return Page();
 		}
 		UserEntity user = _service.CreateUser(Username, Password, Name, Email, PhoneNumber);
 

@@ -1,39 +1,7 @@
 ﻿@page "/"
+@using AuctionWebsite.Pages.Shared
 @model AuctionWebsite.Pages.AuctionListModel
 @{
-	ViewData["Title"] = "Home page";
+	ViewData["Title"] = "All Auctions";
 }
-
-<a href="/newauction" class="btn btn-primary">New auction</a>
-@foreach (var auction in Model.Auctions)
-{
-	<div class="border border-dark m-2 p-2">
-		<div class="row">
-			<p><b>Tittle: </b>@auction.Title</p>
-			<div class="col">
-				<p><b>Category: </b>@Model.CategoriesDict[@auction.Category]<p>
-			</div>
-			<div class="row">
-			<div class="col">
-				<p><b>Description: </b>@auction.Description</p>
-			</div>
-			</div>
-			<div class="col">
-				<p><b>Highest bid: </b></p>
-			</div>
-			<div class="row">
-			<div class="col">
-					<p><b>Number of bids: </b></p>
-			</div>
-			</div>
-			<div class="col">
-				<p><b>User: </b></p>
-			</div>
-			<div class="row">
-			<div class="col">
-				<p><b>Reserve price: </b>@auction.ReservePrice</p>
-			</div>
-			</div>
-		</div>
-	</div>
-}
+@await Html.PartialAsync("Shared/_AuctionList.cshtml", Model)

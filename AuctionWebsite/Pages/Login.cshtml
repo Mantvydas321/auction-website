@@ -13,19 +13,21 @@
 		<form method="post">
 			<div class="border border-dark m-2 p-2 login-container">
 				<div class="row">
-					<div class="col-2">
+					<div class="col-2 mt-3">
 						<label class="form-label">Username</label>
 					</div>
-					<div class="col">
+					<div class="col mt-3">
 						<input type="text" class="form-control" name="Username">
+						@Html.ValidationMessage("Username")
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-2">
+					<div class="col-2 mt-3">
 						<label class="form-label">Password</label>
 					</div>
-					<div class="col">
+					<div class="col mt-3">
 						<input type="password" class="form-control" id="exampleInputPassword1" name="Password">
+						@Html.ValidationMessage("Password")
 					</div>
 				</div>
 				<div class="col">

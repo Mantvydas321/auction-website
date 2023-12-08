@@ -24,6 +24,20 @@ namespace AuctionWebsite.Database
 			builder.Property(e => e.Email).IsRequired();
 
 			builder.Property(e => e.PhoneNumber).IsRequired();
+
+			builder
+				.HasMany<AuctionEntity>(e => e.Auctions)
+				.WithOne(e => e.User)
+				.HasForeignKey(e => e.UserId)
+				.OnDelete(DeleteBehavior.Restrict)
+				.IsRequired();
+
+			builder
+				.HasMany<BidEntity>(e => e.Bids)
+				.WithOne(e => e.User)
+				.HasForeignKey(e => e.UserId)
+				.OnDelete(DeleteBehavior.Restrict)
+				.IsRequired();
 		}
 	}
 }

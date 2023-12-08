@@ -4,7 +4,7 @@
 }
 
 
-<form method="post">
+<form method="post" enctype="multipart/form-data">
 	<div class="border border-dark m-2 p-2">
 		<div class="mb-3 row">
 			<label for="Name" class="col-sm-2 col-form-label"><b>Title: *</b></label>
@@ -44,7 +44,7 @@
 		</div>
 		<div class="row">
 			<div class="col">
-				<input type="file" class="btn btn-primary" accept=".png,image/x-png" name="image">
+				<input type="file" class="btn btn-primary" accept=".png, image/x-png" name="Images" multiple>
 			</div>
 		</div>
 		<div class="row mt-2">

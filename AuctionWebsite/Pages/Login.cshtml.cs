@@ -34,7 +34,7 @@ public class LoginModel : PageModel
 	{
 		if (!ModelState.IsValid)
 		{
-			return BadRequest();
+			return Page();
 		}
 
 		UserEntity? user = _service.GetUserByUsername(Username);
