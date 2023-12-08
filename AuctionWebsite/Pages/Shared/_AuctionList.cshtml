@@ -34,6 +34,14 @@
 				<b>Number of bids: </b><span>@auctionEntry.Value.Bids.Count</span><br />
 				<b>User: </b><span>@auctionEntry.Value.User?.Name</span><br />
 				<b>Reserve price: </b><span>@auctionEntry.Value.ReservePrice</span><br />
+				@if(auctionEntry.Value.Winner != null)
+				{
+					<b>Auction winner: </b>
+
+					<span>@auctionEntry.Value.Winner.Name</span>
+
+					<br />
+				}
 				<div class="auction-time">
 					<div class="hidden">@Util.ToJsTimestamp(auctionEntry.Value.EndTime)</div>
 					<b>Ends in: </b><span class="auction-counter">N/A</span>

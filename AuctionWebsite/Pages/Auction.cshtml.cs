@@ -1,4 +1,5 @@
 using AuctionWebsite.Database;
+using AuctionWebsite.Migrations;
 using AuctionWebsite.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -20,6 +21,7 @@ public class AuctionModel : PageModel
 	[BindProperty]
 	[Required]
 	public decimal Amount { get; set; }
+	public UserSession? UserSession { get; set; }
 	public AuctionModel(IAuctionServices services, ILogger<AuctionModel> logger, IUserService userService, IBidService bidService)
 	{
 		_services = services;
@@ -31,6 +33,7 @@ public class AuctionModel : PageModel
 	public void OnGet()
 	{
 		Auction = _services.GetById((int)Id);
+		UserSession = _userService.GetCurrentUserSession();
 	}
 
 	public IActionResult OnPost()
@@ -47,6 +50,7 @@ public class AuctionModel : PageModel
 				}
 			}
 		}
+
 		if (Id == null)
 		{
 			return BadRequest();
@@ -61,8 +65,16 @@ public class AuctionModel : PageModel
 			ModelState.AddModelError("Amount", "Bid is smaller than highest bid");
 			return Page();
 		}
+
+		if(Auction.EndTime < DateTime.Now)
+		{
+			ModelState.AddModelError("Time", "Auction ended, you cannot bid.");
+			return Page();
+		}
 		int userId = _userService.GetCurrentUserSession().Id;
 		_bidService.Create(Amount, (int)Id, userId);
+		Auction = _services.GetById((int)Id);
+		UserSession = _userService.GetCurrentUserSession();
 		return Page();
 	}
 }

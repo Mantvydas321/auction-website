@@ -59,6 +59,7 @@ public class UserService : IUserService
 		string givenName = user.Claims.First(e => e.Type == ClaimTypes.GivenName).Value;
 		string email = user.Claims.First(e => e.Type == ClaimTypes.Email).Value;
 
+
 		return new UserSession()
 		{
 			Id = int.Parse(nameIdentifier),

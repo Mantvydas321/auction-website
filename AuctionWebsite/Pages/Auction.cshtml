@@ -8,13 +8,21 @@
 	<div class=" container">
 		<div class="row">
 			<div class="col">
-				<b>Tittle: </b><span>@Model.Auction.Title </span><br/>
+				<b>Tittle: </b><span>@Model.Auction.Title </span><br />
 				<b>Category: </b><span>@Model.Auction.Category</span><br />
 				<b>Description: </b><span>@Model.Auction.Description</span><br />
 				<b>Highest bid: </b><span>@Model.Auction.MaxBid</span><br />
 				<b>Number of bids: </b><span>@Model.Auction.Bids.Count</span><br />
 				<b>Users: </b><span>@Model.Auction.User.Name</span><br />
 				<b>Reserve price:</b><span>@Model.Auction.ReservePrice</span><br />
+				@if (Model.Auction.Winner != null)
+				{
+					<b>Auction Winner:</b>
+
+					<span>@Model.Auction.Winner.Name</span>
+
+					<br />
+				}
 				<div class="auction-time">
 					<div class="hidden">@Util.ToJsTimestamp(Model.Auction.EndTime)</div>
 					<b>Ends in: </b><span class="auction-counter">N/A</span>
@@ -44,35 +52,81 @@
 		</div>
 	</div>
 </div>
-@foreach (var bid in Model.Auction.Bids)
+@if (Model.UserSession.Id == Model.Auction.WinnerId)
 {
 	<div class="border border-dark m-2 p-2">
 		<div class="row">
-			<p><b>@bid.User?.Username</b></p>
+			<p><b>Seller contact details</b></p>
 			<div class="col">
-				<p>@bid.Amount</p>
+				<p><b>Name:</b>@Model.Auction.User.Name</p>
+				<p><b>Email:</b>@Model.Auction.User.Email</p>
+				<p><b>Phone number:</b>@Model.Auction.User.PhoneNumber</p>
+			</div>
+		</div>
+	</div>
+
+}
+@if (Model.UserSession.Id == Model.Auction.UserId)
+{
+	<div class="border border-dark m-2 p-2">
+		<div class="row">
+			<p><b>Buyer contact details</b></p>
+			<div class="col">
+				<p><b>Name:</b>@Model.Auction.Winner.Name</p>
+				<p><b>Email:</b>@Model.Auction.Winner.Email</p>
+				<p><b>Phone number:</b>@Model.Auction.Winner.PhoneNumber</p>
 			</div>
 		</div>
 	</div>
 }
-<form method="post">
-	<div class="border border-dark m-2 p-2">
-		<div class="container">
+@if (Model.Auction.Status == AuctionStatus.InProgress)
+{
+	@foreach (var bid in Model.Auction.Bids)
+	{
+		<div class="border border-dark m-2 p-2">
 			<div class="row">
+				<p><b>@bid.User?.Username</b></p>
 				<div class="col">
-					<p><b>Place Bid</b></p>
+					<p>@bid.Amount</p>
 				</div>
-			</div>
-			<div class="row">
-				<label class="col-1 col-form-label"><b>Bid:</b></label>
-				<div class="col-3 me-auto">
-					<input type="text" class="form-control" name="Amount">
-				</div>
-				@Html.ValidationMessage("Amount")
-			</div>
-			<div class="col-auto">
-				<button type="submit" class="btn btn-primary">Submit</button>
 			</div>
 		</div>
-	</div>
-</form>
+	}
+
+	<form method="post">
+		<div class="border border-dark m-2 p-2">
+			<div class="container">
+				<div class="row">
+					<div class="col">
+						<p><b>Place Bid</b></p>
+					</div>
+				</div>
+				<div class="row">
+					<label class="col-1 col-form-label"><b>Bid:</b></label>
+					<div class="col-3 me-auto">
+						<input type="text" class="form-control" name="Amount">
+					</div>
+					@Html.ValidationMessage("Amount")
+				</div>
+				<div class="col-auto">
+					<button type="submit" class="btn btn-primary">Submit</button>
+					@Html.ValidationMessage("Time")
+				</div>
+			</div>
+		</div>
+	</form>
+}
+else
+{
+	@foreach (var bid in Model.Auction.Bids)
+	{
+		<div class="border border-dark m-2 p-2">
+			<div class="row">
+				<p><b>@bid.User?.Username</b></p>
+				<div class="col">
+					<p>@bid.Amount</p>
+				</div>
+			</div>
+		</div>
+	}
+}

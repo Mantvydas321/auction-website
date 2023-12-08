@@ -25,7 +25,6 @@ namespace AuctionWebsite.Pages
         {
 			int userId = _userService.GetCurrentUserSession().Id;
 			Auctions = _services.GetAllByUserId(userId, CategoryId);
-			Auctions = Auctions;
 		}
     }
 }

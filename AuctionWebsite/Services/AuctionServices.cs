@@ -20,6 +20,7 @@ public class AuctionServices : IAuctionServices
 			.AsNoTracking()
 			.AsSplitQuery()
 			.Include(e => e.User)
+			.Include(e => e.Winner)
 			.Include(e => e.Images)
 			.Include(e => e.Bids!)
 			.ThenInclude(e => e.User)
@@ -56,6 +57,7 @@ public class AuctionServices : IAuctionServices
 			.AsNoTracking()
 			.AsSplitQuery()
 			.Include(e => e.User)
+			.Include(e => e.Winner)
 			.Include(e => e.Bids)
 			.Include(e => e.Images)
 			.AsQueryable();
@@ -101,6 +103,7 @@ public class AuctionServices : IAuctionServices
 		var now = DateTime.Now;
 		var auctions = _context.Auctions
 		   .AsSplitQuery()
+		   .Include(e => e.Bids)
 		   .Where(e => e.EndTime < now && e.Status == AuctionStatus.InProgress)
 		   .ToList();
 
@@ -115,5 +118,21 @@ public class AuctionServices : IAuctionServices
 			auction.Status = AuctionStatus.Completed;
 			await _context.SaveChangesAsync();
 		}
+	}
+
+	public List<AuctionEntity> GetAllByWinnerId(int winnerId)
+	{
+		var query = _context.Auctions
+			.AsNoTracking()
+			.AsSplitQuery()
+			.Include(e => e.User)
+			.Include(e => e.Winner)
+			.Include(e => e.Bids)
+			.Include(e => e.Images)
+			.Where(e => e.WinnerId  == winnerId)
+			.AsQueryable();
+
+
+		return query.ToList();
 	}
 }
