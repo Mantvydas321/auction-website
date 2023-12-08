@@ -13,20 +13,20 @@ public class AuctionServices : IAuctionServices
 		_context = context;
 		_logger = logger;
 	}
-	
+
 	public AuctionEntity? GetById(int id)
 	{
 		return _context.Auctions
 			.AsNoTracking()
 			.AsSplitQuery()
 			.Include(e => e.User)
-			.Include(e => e.Bids!)
 			.Include(e => e.Images)
+			.Include(e => e.Bids!)
 			.ThenInclude(e => e.User)
 			.FirstOrDefault(a => a.Id == id);
 	}
-	
-	public void Create(string title, int category, string description, DateTime endtime, decimal reservePrice, int userId, List<byte[]> images)
+
+	public AuctionEntity Create(string title, int category, string description, DateTime endtime, decimal reservePrice, int userId, List<byte[]> images)
 	{
 		AuctionEntity entity = new AuctionEntity();
 		entity.Title = title;
@@ -47,6 +47,7 @@ public class AuctionServices : IAuctionServices
 		}
 		_context.SaveChanges();
 		_logger.LogInformation("images actionService{}", images.Count);
+		return entity;
 	}
 
 	public List<AuctionEntity> GetAll(int? categoryId)
@@ -93,5 +94,26 @@ public class AuctionServices : IAuctionServices
 			.AsNoTracking()
 			.AsSplitQuery()
 			.FirstOrDefault(a => a.Id == id);
+	}
+
+	public async Task UpdateCompletedAuctions()
+	{
+		var now = DateTime.Now;
+		var auctions = _context.Auctions
+		   .AsSplitQuery()
+		   .Where(e => e.EndTime < now && e.Status == AuctionStatus.InProgress)
+		   .ToList();
+
+		foreach (var auction in auctions) 
+		{
+			BidEntity? highestBid = auction.Bids.MaxBy(b => b.Amount);
+			if (highestBid != null) 
+			{ 
+				auction.WinnerId = highestBid.UserId;
+				auction.Winner = highestBid.User;
+			}
+			auction.Status = AuctionStatus.Completed;
+			await _context.SaveChangesAsync();
+		}
 	}
 }

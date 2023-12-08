@@ -37,25 +37,25 @@ function UpdateAuctionTime() {
 
             var formatedDate = "";
 
-            if (days != 0) {
+            if (days != 0 && days != 1) {
                 formatedDate += days + ' Days ';
             }
             else if (days == 1) {
                 formatedDate += days + ' Day ';
             }
-            if (hours != 0) {
+            if (hours != 0 && hours != 1) {
                 formatedDate += hours + ' Hours ';
             }
             else if (hours == 1) {
                 formatedDate += hours + ' Hour ';
             }
-            if (mins != 0) {
+            if (mins != 0 && mins != 1) {
                 formatedDate += mins + ' Minutes ';
             }
             else if (mins == 1) {
                 formatedDate += mins + ' Minute ';
             }
-            if (seconds != 0) {
+            if (seconds != 0 && seconds != 1) {
                 formatedDate += seconds + ' Seconds';
             }
             else if (seconds == 1) {

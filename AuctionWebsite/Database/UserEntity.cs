@@ -6,15 +6,17 @@ namespace AuctionWebsite.Database;
 public class UserEntity
 {
 	public int Id { get; set; }
-	public string? Username { get; set; }
+	public string? Username {	get; set; }
 	public string? Hash { get; set; }
 	public string? Salt { get; set; }
 	public string? Name { get; set; }
 	public string? Email { get; set; }
 	public string? PhoneNumber { get; set; }
+	public List<AuctionEntity> WonAuctions { get; set; } = new List<AuctionEntity>();
 	public List<AuctionEntity> Auctions { get; set; } = new List<AuctionEntity>();
 	public List<BidEntity>? Bids { get; set; }
 	public List<ImageEntity> Images { get; set; }
+
 
 	public UserEntity()
 	{

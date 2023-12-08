@@ -64,6 +64,5 @@ public class AuctionModel : PageModel
 		int userId = _userService.GetCurrentUserSession().Id;
 		_bidService.Create(Amount, (int)Id, userId);
 		return Page();
-
 	}
 }

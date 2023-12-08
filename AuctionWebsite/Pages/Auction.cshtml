@@ -8,13 +8,17 @@
 	<div class=" container">
 		<div class="row">
 			<div class="col">
-				<p><b>Tittle: </b>@Model.Auction.Title </p>
-				<p><b>Category: </b>@Model.Auction.Category</p>
-				<p><b>Description: </b>@Model.Auction.Description</p>
-				<p><b>Highest bid: </b>@Model.Auction.MaxBid</p>
-				<p><b>Number of bids: </b> @Model.Auction.Bids.Count</p>
-				<p><b>Users: </b>@Model.Auction.User.Name</p>
-				<p><b>Reserve price:</b>@Model.Auction.ReservePrice</p>
+				<b>Tittle: </b><span>@Model.Auction.Title </span><br/>
+				<b>Category: </b><span>@Model.Auction.Category</span><br />
+				<b>Description: </b><span>@Model.Auction.Description</span><br />
+				<b>Highest bid: </b><span>@Model.Auction.MaxBid</span><br />
+				<b>Number of bids: </b><span>@Model.Auction.Bids.Count</span><br />
+				<b>Users: </b><span>@Model.Auction.User.Name</span><br />
+				<b>Reserve price:</b><span>@Model.Auction.ReservePrice</span><br />
+				<div class="auction-time">
+					<div class="hidden">@Util.ToJsTimestamp(Model.Auction.EndTime)</div>
+					<b>Ends in: </b><span class="auction-counter">N/A</span>
+				</div>
 			</div>
 			@if (Model.Auction.Images.Count > 0)
 			{
@@ -40,13 +44,13 @@
 		</div>
 	</div>
 </div>
-@foreach (var bids in Model.Auction.Bids)
+@foreach (var bid in Model.Auction.Bids)
 {
 	<div class="border border-dark m-2 p-2">
 		<div class="row">
-			<p><b>@bids.User.Username</b></p>
+			<p><b>@bid.User?.Username</b></p>
 			<div class="col">
-				<p>@bids.Amount</p>
+				<p>@bid.Amount</p>
 			</div>
 		</div>
 	</div>

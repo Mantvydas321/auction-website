@@ -16,6 +16,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddTransient<IAuctionServices, AuctionServices>();
 builder.Services.AddTransient<IUserService, UserService>();
 builder.Services.AddTransient<IBidService, BidService>();
+builder.Services.AddHostedService<AuctionBackgroundService>();
 
 
 // Add Authentication

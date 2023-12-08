@@ -41,10 +41,8 @@ public class NewAuctionModel : PageModel
 	public decimal ReservePrice { get; set; }
 
 	[BindProperty]
-	[Required]
 	public List<IFormFile> Images { get; set; }
-
-	public async Task OnPostAsync()
+	public async Task<IActionResult> OnPostAsync()
 	{
 		if (!ModelState.IsValid)
 		{
@@ -56,7 +54,7 @@ public class NewAuctionModel : PageModel
 					_logger.LogInformation(item.ErrorMessage);
 				}
 			}
-			return;
+			return Page();
 		}
 		List<byte[]> imageList = new List<byte[]>();
 		foreach (var image in Images)
@@ -68,6 +66,7 @@ public class NewAuctionModel : PageModel
 		}
 		_logger.LogInformation("images newAuction {}", Images.Count);
 		int userId = _userService.GetCurrentUserSession().Id;
-		_auctionServices.Create(Title, Category, Description, EndTime, ReservePrice, userId, imageList);
+		var auction = _auctionServices.Create(Title, Category, Description, EndTime, ReservePrice, userId, imageList);
+		return Redirect("/auction/" + auction.Id);
 	}
 }

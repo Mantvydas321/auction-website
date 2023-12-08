@@ -12,6 +12,9 @@ public class AuctionEntity : AuctionEntityConfig
 	public UserEntity? User { get; set; }
 	public List<BidEntity> Bids { get; set; } = new List<BidEntity>();
 	public List<ImageEntity> Images { get; set; } = new List<ImageEntity>();
+	public int? WinnerId { get; set; } 
+	public UserEntity? Winner { get; set; }
+	public AuctionStatus Status { get; set; }
 	public decimal? MaxBid {
 		get {
 			if ( Bids == null || Bids.Count == 0)

@@ -25,6 +25,7 @@ public class AuctionEntityConfig : IEntityTypeConfiguration<AuctionEntity>
 			.HasOne<UserEntity>(e => e.User)
 			.WithMany(e => e.Auctions)
 			.HasForeignKey(e => e.UserId)
+			.OnDelete(DeleteBehavior.Restrict)
 			.IsRequired();
 
 		builder
@@ -33,5 +34,14 @@ public class AuctionEntityConfig : IEntityTypeConfiguration<AuctionEntity>
 			.HasForeignKey(e => e.AuctionId)
 			.OnDelete(DeleteBehavior.Restrict)
 			.IsRequired();
+
+		builder
+			.HasOne<UserEntity>(e => e.Winner)
+			.WithMany(e => e.WonAuctions)
+			.HasForeignKey(e => e.WinnerId)
+			.OnDelete(DeleteBehavior.Restrict)
+			.IsRequired(false);
+			
+				
 	}
 }

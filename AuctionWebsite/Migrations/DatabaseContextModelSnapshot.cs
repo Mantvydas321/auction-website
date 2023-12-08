@@ -44,6 +44,9 @@ namespace AuctionWebsite.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -51,9 +54,14 @@ namespace AuctionWebsite.Migrations
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("WinnerId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("UserId");
+
+                    b.HasIndex("WinnerId");
 
                     b.ToTable("Auctions");
                 });
@@ -159,7 +167,14 @@ namespace AuctionWebsite.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("AuctionWebsite.Database.UserEntity", "Winner")
+                        .WithMany("WonAuctions")
+                        .HasForeignKey("WinnerId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("User");
+
+                    b.Navigation("Winner");
                 });
 
             modelBuilder.Entity("AuctionWebsite.Database.BidEntity", b =>
@@ -214,6 +229,8 @@ namespace AuctionWebsite.Migrations
                     b.Navigation("Bids");
 
                     b.Navigation("Images");
+
+                    b.Navigation("WonAuctions");
                 });
 #pragma warning restore 612, 618
         }

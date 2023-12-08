@@ -33,6 +33,13 @@ namespace AuctionWebsite.Database
 				.IsRequired();
 
 			builder
+				.HasMany<AuctionEntity>(e => e.WonAuctions)
+				.WithOne(e => e.Winner)
+				.HasForeignKey(e => e.WinnerId)
+				.OnDelete(DeleteBehavior.Restrict)
+				.IsRequired(false);
+
+			builder
 				.HasMany<BidEntity>(e => e.Bids)
 				.WithOne(e => e.User)
 				.HasForeignKey(e => e.UserId)
