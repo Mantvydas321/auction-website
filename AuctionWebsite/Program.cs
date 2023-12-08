@@ -1,0 +1,38 @@
+using AuctionWebsite.Database;
+using AuctionWebsite.Services;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<DatabaseContext>(options =>
+	options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+);
+
+// Add services to the container.
+builder.Services.AddRazorPages();
+builder.Services.AddTransient<IAuctionServices, AuctionServices>();
+
+var app = builder.Build();
+
+
+// Create and migrate database
+using (var serviceScope = app.Services.CreateScope())
+{
+	var context = serviceScope.ServiceProvider.GetRequiredService<DatabaseContext>();
+	context.Database.Migrate();
+}
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+	app.UseExceptionHandler("/Error");
+}
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthorization();
+
+app.MapRazorPages();
+
+app.Run();

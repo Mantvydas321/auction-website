@@ -1,0 +1,59 @@
+﻿@page
+@model AuctionWebsite.Pages.NewAuctionModel
+@{
+}
+
+
+<form method="post">
+	<div class="border border-dark m-2 p-2">
+		<div class="mb-3 row">
+			<label for="Name" class="col-sm-2 col-form-label"><b>Title: *</b></label>
+			<div class="col-sm-10">
+				<input type="text" data-val="true" maxlength="100" class="form-control" id="Name" name="Title">
+			</div>
+		</div>
+		<div class="mb-3 row">
+			<label for="Website" class="col-sm-2 col-form-label"><b>Category: *</b></label>
+			<div class="col-sm-10">
+				<select class="form-select" aria-label="Default select example" name="Category">
+					<option selected>Category</option>
+					<option value="1">Cars</option>
+					<option value="2">Furniture</option>
+					<option value="3">Equipment for cars</option>
+					<option value="4">Boats and motorbikes</option>
+					<option value="5">Clothing</option>
+					<option value="6">Accessories</option>
+					<option value="7">Mobile phones</option>
+				</select>
+			</div>
+		</div>
+		<div class="mb-3 row">
+			<label for="Description" class="col-sm-2 col-form-label"><b>Description: *</b></label>
+			<div class="col-sm-10">
+				<input type="text" class="form-control" id="Description" name="Description">
+			</div>
+		</div>
+		<div class="mb-3 row">
+			<label for="datetimepicker" class="col-sm-2 col-form-label"><b>End time: *</b></label>
+			<div class="col-sm-10">
+				<input type="datetime-local" id="datetimepicker" name="EndTime" class="form-control">
+			</div>
+		</div>
+		<div class="mb-3 row">
+			<label for="ZipCode" class="col-sm-2 col-form-label"><b>Reserve Price: *</b></label>
+			<div class="col-sm-10">
+				<input type="text" min="1" maxlength="10" class="form-control" id="price" name="reserveprice">
+			</div>
+		</div>
+		<div class="row">
+			<div class="col">
+				<input type="file" class="btn btn-primary" accept=".png,image/x-png" name="image">
+			</div>
+		</div>
+		<div class="row mt-2">
+			<div class="col">
+				<button type="submit" class="btn btn-primary">Submit</button>
+			</div>
+		</div>
+	</div>
+</form>

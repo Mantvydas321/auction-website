@@ -1,0 +1,18 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Reflection.Emit;
+
+namespace AuctionWebsite.Database
+{
+	public class DatabaseContext : DbContext
+	{
+		public DbSet<AuctionEntity> Auctions { get; set; }
+
+		public DatabaseContext(DbContextOptions options) : base(options) { }
+
+		protected override void OnModelCreating(ModelBuilder modelBuilder)
+		{
+			modelBuilder.ApplyConfigurationsFromAssembly(typeof(AuctionEntityConfig).Assembly);
+		}
+	}
+}
