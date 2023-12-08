@@ -19,7 +19,8 @@ namespace AuctionWebsite.Database
 
 			builder.Property(x => x.EndTime).IsRequired();
 
-			builder.Property(x => x.ReservePrice).IsRequired();
+			builder.Property(x => x.ReservePrice).IsRequired().HasPrecision(18, 2);
+
 		}
 	}
 }

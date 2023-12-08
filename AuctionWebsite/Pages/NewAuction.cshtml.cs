@@ -29,7 +29,7 @@ public class NewAuctionModel : PageModel
 	public DateTime EndTime { get; set; }
 	[BindProperty]
 	[Required]
-	public int ReservePrice { get; set; }
+	public decimal ReservePrice { get; set; }
 
 	public void OnPost()
 	{
