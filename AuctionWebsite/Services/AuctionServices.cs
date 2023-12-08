@@ -23,4 +23,9 @@ public class AuctionServices : IAuctionServices
 		_context.Auctions.Add(entity);
 		_context.SaveChanges();
 	}
+
+	public List<AuctionEntity> GetAll() 
+	{ 
+		return _context.Auctions.ToList();
+	}
 }

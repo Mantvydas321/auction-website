@@ -1,3 +1,4 @@
+using AuctionWebsite.Database;
 using AuctionWebsite.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -9,6 +10,7 @@ public class NewAuctionModel : PageModel
 {
 	private ILogger<NewAuctionModel> _logger;
 	private IAuctionServices _auctionServices;
+	public Dictionary<int, string> CategoriesDict { get { return Categories.All; } }
 
 	public NewAuctionModel(ILogger<NewAuctionModel> logger, IAuctionServices auctionServices)
 	{

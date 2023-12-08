@@ -17,13 +17,10 @@
 			<div class="col-sm-10">
 				<select class="form-select" aria-label="Default select example" name="Category">
 					<option selected>Category</option>
-					<option value="1">Cars</option>
-					<option value="2">Furniture</option>
-					<option value="3">Equipment for cars</option>
-					<option value="4">Boats and motorbikes</option>
-					<option value="5">Clothing</option>
-					<option value="6">Accessories</option>
-					<option value="7">Mobile phones</option>
+					@foreach(var category in Model.CategoriesDict)
+					{
+					<option value="@category.Key">@category.Value</option>
+					}
 				</select>
 			</div>
 		</div>
