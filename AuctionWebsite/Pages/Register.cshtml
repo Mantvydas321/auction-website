@@ -1,0 +1,60 @@
+﻿@page "/register"
+@model AuctionWebsite.Pages.RegisterModel
+@{
+}
+
+<div class="container">
+	<form method="post">
+		<div class="border border-dark m-2 p-2 login-container">
+			<div class="row">
+				<div class="col-2">
+					<label class="form-label"><b>Username</b></label>
+				</div>
+				<div class="col">
+					<input type="text" class="form-control" name="Username">
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-2">
+					<label class="form-label"><b>Password: </b></label>
+				</div>
+				<div class="col">
+					<input type="password" class="form-control" name="Password">
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-2">
+					<label class="form-label"><b>Name: </b></label>
+				</div>
+				<div class="col">
+					<input type="text" class="form-control" name="Name">
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-2">
+					<label class="form-label"><b>Email: </b></label>
+				</div>
+				<div class="col">
+					<input type="email" class="form-control" name="Email">
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-2">
+					<label class="form-label"><b>Phone number: </b></label>
+				</div>
+				<div class="col">
+					<input type="text" class="form-control" name="PhoneNumber">
+				</div>
+			</div>
+			<div class="col">
+				<a href="/login" class="btn btn-outline-primary">Login</a>
+			</div>
+			<div class="row">
+				<div class="col mt-2">
+					<button type="submit" class="btn btn-primary">Register</button>
+				</div>
+			</div>
+
+		</div>
+	</form>
+</div>

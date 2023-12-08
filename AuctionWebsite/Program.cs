@@ -1,5 +1,6 @@
 using AuctionWebsite.Database;
 using AuctionWebsite.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,11 +10,29 @@ builder.Services.AddDbContext<DatabaseContext>(options =>
 );
 
 // Add services to the container.
-builder.Services.AddRazorPages();
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddTransient<IAuctionServices, AuctionServices>();
+builder.Services.AddTransient<IUserService, UserService>();
 
+
+// Add Authentication
+builder.Services
+	.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+	.AddCookie(opts =>
+	{
+		opts.LoginPath = "/login";
+		opts.LogoutPath = "/logout";
+		opts.AccessDeniedPath = "/access-denied";
+	});
+
+builder.Services.AddRazorPages(opts => {
+	opts.Conventions.AllowAnonymousToPage("/login");
+	opts.Conventions.AllowAnonymousToPage("/logout");
+	opts.Conventions.AllowAnonymousToPage("/access-denied");
+	opts.Conventions.AllowAnonymousToPage("/");
+	opts.Conventions.AllowAnonymousToPage("/register");
+});
 var app = builder.Build();
-
 
 // Create and migrate database
 using (var serviceScope = app.Services.CreateScope())
@@ -31,6 +50,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapRazorPages();

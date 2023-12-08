@@ -1,0 +1,42 @@
+﻿@page "/login"
+@model AuctionWebsite.Pages.LoginModel
+@{
+}
+<div class="container">
+	@if (Model.LoggedIn == true)
+	{
+		<h3>You are currently logged in to login with another account <a href="/logout">click here</a> to log out</h3>
+
+	}
+	else
+	{
+		<form method="post">
+			<div class="border border-dark m-2 p-2 login-container">
+				<div class="row">
+					<div class="col-2">
+						<label class="form-label">Username</label>
+					</div>
+					<div class="col">
+						<input type="text" class="form-control" name="Username">
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-2">
+						<label class="form-label">Password</label>
+					</div>
+					<div class="col">
+						<input type="password" class="form-control" id="exampleInputPassword1" name="Password">
+					</div>
+				</div>
+				<div class="col">
+					<a href="/register" class="btn btn-outline-primary">Register</a>
+				</div>
+				<div class="row">
+					<div class="col mt-2">
+						<button type="submit" class="btn btn-primary">Login</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	}
+</div>
