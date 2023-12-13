@@ -29,21 +29,30 @@ public class AuctionServices : IAuctionServices
 
 	public AuctionEntity Create(string title, int category, string description, DateTime endtime, decimal reservePrice, int userId, List<byte[]> images)
 	{
-		AuctionEntity entity = new AuctionEntity();
-		entity.Title = title;
-		entity.Category = category;
-		entity.Description = description;
-		entity.EndTime = endtime;
-		entity.ReservePrice = reservePrice;
-		entity.UserId = userId;
+		AuctionEntity entity = new AuctionEntity()
+		{
+			Title = title,
+			Category = category,
+			Description = description,
+			EndTime = endtime,
+			ReservePrice = reservePrice,
+			UserId = userId,
+			Status = AuctionStatus.InProgress,
+		};
 		_context.Auctions.Add(entity);
 		_context.SaveChanges();
+		if (entity.Id == null)
+			throw new NullReferenceException(nameof(entity.Id));
+		
 		foreach (var image in images)
 		{
-			ImageEntity imageEntity = new ImageEntity();
-			imageEntity.Image = image;
-			imageEntity.UserId = userId;
-			imageEntity.AuctionId = entity.Id;
+			ImageEntity imageEntity = new ImageEntity()
+			{
+				Image = image,
+				UserId = userId,
+				AuctionId = (int)entity.Id,
+			};
+
 			entity.Images!.Add(imageEntity);
 		}
 		_context.SaveChanges();

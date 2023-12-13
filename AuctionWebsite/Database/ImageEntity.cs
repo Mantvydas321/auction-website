@@ -1,6 +1,6 @@
 ﻿namespace AuctionWebsite.Database;
 
-public class ImageEntity : ImageEntityConfig
+public class ImageEntity
 {
 	public int Id { get; set; }
 	public byte[]? Image { get; set; }

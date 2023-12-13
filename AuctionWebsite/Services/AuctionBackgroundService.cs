@@ -1,6 +1,4 @@
-﻿using Microsoft.IdentityModel.Tokens;
-
-namespace AuctionWebsite.Services;
+﻿namespace AuctionWebsite.Services;
 
 public class AuctionBackgroundService : BackgroundService
 {
@@ -34,9 +32,9 @@ public class AuctionBackgroundService : BackgroundService
 			_logger.LogInformation("Timed Hosted Service is stopping.");
 		}
 	}
-	private async Task DoWork(IServiceProvider services)
+	private Task DoWork(IServiceProvider services)
 	{
 		var auctionService = services.GetRequiredService<IAuctionServices>();
-		await auctionService.UpdateCompletedAuctions();
+		return auctionService.UpdateCompletedAuctions();
 	}
 }

@@ -13,10 +13,12 @@ public class BidService : IBidService
 	}
 	public void Create(decimal amount, int auctionId, int userId)
 	{
-		BidEntity entity = new BidEntity();
-		entity.Amount = amount;
-		entity.AuctionId = auctionId;
-		entity.UserId = userId;
+		BidEntity entity = new BidEntity()
+		{
+			Amount = amount,
+			AuctionId = auctionId,
+			UserId = userId
+		};
 		_context.Bids.Add(entity);
 		_context.SaveChanges();
 	}

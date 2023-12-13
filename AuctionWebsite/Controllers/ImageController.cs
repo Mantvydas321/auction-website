@@ -8,8 +8,8 @@ namespace AuctionWebsite.Controllers;
 [ApiController]
 public class ImageController : ControllerBase
 {
-	ILogger<ImageController> _logger;
-	IAuctionServices _services;
+	private readonly ILogger<ImageController> _logger;
+	private readonly IAuctionServices _services;
 
 	public ImageController(ILogger<ImageController> logger, IAuctionServices services)
 	{
@@ -20,14 +20,12 @@ public class ImageController : ControllerBase
 	[HttpGet("{imageId}")]
 	public IActionResult GetImage([FromRoute]int imageId)
 	{
-		ImageEntity image = _services.GetImageById(imageId);
+		ImageEntity? image = _services.GetImageById(imageId);
 		if(image == null)
 		{
 			return NotFound();
 		}
 		Response.Headers.CacheControl = "private, max-age=2629746";
 		return File(image.Image!, "image/x-png");
-
-
 	}
 }

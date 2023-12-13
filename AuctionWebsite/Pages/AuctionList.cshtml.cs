@@ -1,10 +1,6 @@
-using AuctionWebsite.Database;
 using AuctionWebsite.Pages.Shared;
 using AuctionWebsite.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-
 namespace AuctionWebsite.Pages;
 
 public class AuctionListModel : _AuctionListModel

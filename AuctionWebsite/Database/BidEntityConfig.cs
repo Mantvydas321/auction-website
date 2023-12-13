@@ -9,7 +9,9 @@ namespace AuctionWebsite.Database
 		{
 			builder.HasKey(x => x.Id);
 
-			builder.Property(x => x.Id).ValueGeneratedOnAdd().UseIdentityColumn();
+			builder.Property(x => x.Id)
+				.ValueGeneratedOnAdd()
+				.UseIdentityColumn();
 
 			builder.Property(x => x.Amount).IsRequired().HasPrecision(18, 2);
 

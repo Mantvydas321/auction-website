@@ -1,7 +1,4 @@
-﻿using AuctionWebsite.Database;
-using Microsoft.EntityFrameworkCore;
-
-namespace AuctionWebsite.Services;
+﻿namespace AuctionWebsite.Services;
 
 public interface IBidService
 {
