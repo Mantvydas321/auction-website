@@ -28,6 +28,7 @@ public class MyAuctionsModel : _AuctionListModel
 		}
 		
 		Auctions = _services.GetAllByUserId(user.Id, CategoryId);
+		Categories = _services.GetAllCategories();
 		return Page();
 	}
 }

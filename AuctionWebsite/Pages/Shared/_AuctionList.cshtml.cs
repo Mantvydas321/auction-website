@@ -5,7 +5,7 @@ namespace AuctionWebsite.Pages.Shared;
 
 public class _AuctionListModel : PageModel
 {
-	public Dictionary<int, string> CategoriesDict { get { return Categories.All; } }
+	public List<CategoryEntity> Categories { get; set; }
 
 	public List<AuctionEntity> Auctions { get; set; }
 

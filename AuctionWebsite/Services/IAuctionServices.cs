@@ -11,4 +11,5 @@ public interface IAuctionServices
 	public ImageEntity? GetImageById(int id);
 	public Task UpdateCompletedAuctions();
 	public List<AuctionEntity> GetAllByWinnerId(int winnerId);
+	public List<CategoryEntity> GetAllCategories();
 }

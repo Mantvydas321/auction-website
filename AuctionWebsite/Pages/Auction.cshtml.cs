@@ -16,7 +16,6 @@ public class AuctionModel : PageModel
     [BindProperty(SupportsGet = true)]
     public int? Id { get; set; }
 
-    [BindProperty]
     public AuctionEntity? Auction { get; set; }
 
     [BindProperty]
@@ -42,16 +41,17 @@ public class AuctionModel : PageModel
     public IActionResult OnPost()
     {
         Auction = _services.GetById((int)Id);
-        if (!ModelState.IsValid)
+		UserSession = _userService.GetCurrentUserSession();
+		if (!ModelState.IsValid)
         {
-            _logger.LogError("invalid");
-            foreach (var error in ModelState.Values)
+            foreach(var error in ModelState)
             {
-                foreach (var item in error.Errors)
+                if (error.Value.Errors.Any())
                 {
-                    _logger.LogInformation(item.ErrorMessage);
+                    _logger.LogInformation("Error {} {}", error.Key, error.Value.Errors.First().ErrorMessage);
                 }
             }
+            return Page();
         }
 
         var user = _userService.GetCurrentUserSession();
@@ -80,7 +80,6 @@ public class AuctionModel : PageModel
 
         _bidService.Create((decimal)Amount, (int)Id, user.Id);
         Auction = _services.GetById((int)Id);
-        UserSession = _userService.GetCurrentUserSession();
         return Page();
     }
 }

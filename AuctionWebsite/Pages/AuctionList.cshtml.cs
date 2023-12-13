@@ -20,5 +20,6 @@ public class AuctionListModel : _AuctionListModel
 	public void OnGet()
 	{
 		Auctions = _services.GetAll(CategoryId);
+		Categories = _services.GetAllCategories();
 	}
 }

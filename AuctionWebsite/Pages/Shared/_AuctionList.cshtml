@@ -10,9 +10,9 @@
 			<div class="col-3">
 				<select class="form-select" aria-label="Default select example" name="CategoryId" asp-for="@Model.CategoryId" onchange="this.form.submit()">
 					<option selected>Categories</option>
-					@foreach (var category in Model.CategoriesDict)
+					@foreach (var category in Model.Categories)
 					{
-						<option value="@category.Key">@category.Value</option>
+						<option value="@category.Id">@category.Name</option>
 					}
 				</select>
 			</div>
@@ -28,12 +28,12 @@
 		<div class="row border border-dark my-3 p-2 auction-row" >
 			<div class="col" onclick="location.href='/auction/@auctionEntry.Value.Id';">
 				<b>Tittle: </b><span>@auctionEntry.Value.Title</span><br />
-				<b>Category: </b><span>@Model.CategoriesDict[@auctionEntry.Value.Category]</span><br />
+				<b>Category: </b><span>@auctionEntry.Value.Category?.Name</span><br />
 				<b>Description: </b><span>@auctionEntry.Value.Description</span><br />
-				<b>Highest bid: </b><span>@auctionEntry.Value.MaxBid</span><br />
+				<b>Highest bid: </b><span>@auctionEntry.Value.MaxBid NOK</span><br />
 				<b>Number of bids: </b><span>@auctionEntry.Value.Bids.Count</span><br />
 				<b>User: </b><span>@auctionEntry.Value.User?.Name</span><br />
-				<b>Reserve price: </b><span>@auctionEntry.Value.ReservePrice</span><br />
+				<b>Reserve price: </b><span>@auctionEntry.Value.ReservePrice NOK</span><br />
 				@if(auctionEntry.Value.Winner != null)
 				{
 					<b>Auction winner: </b>

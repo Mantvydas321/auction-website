@@ -1,6 +1,7 @@
 ﻿@page "/newauction"
 @model AuctionWebsite.Pages.NewAuctionModel
 @{
+	ViewData["Title"] = "New Auction";
 }
 
 
@@ -18,9 +19,9 @@
 			<div class="col-sm-10">
 				<select class="form-select" aria-label="Default select example" name="Category">
 					<option selected>Category</option>
-					@foreach(var category in Model.CategoriesDict)
+					@foreach (var category in Model.Categories)
 					{
-					<option value="@category.Key">@category.Value</option>
+						<option value="@category.Id">@category.Name</option>
 					}
 				</select>
 				@Html.ValidationMessage("Category")
@@ -29,7 +30,7 @@
 		<div class="mb-3 row">
 			<label for="Description" class="col-sm-2 col-form-label"><b>Description: *</b></label>
 			<div class="col-sm-10">
-				<input type="text" class="form-control" id="Description" name="Description">
+				<textarea type="text" class="form-control" id="Description" name="Description"> </textarea>
 				@Html.ValidationMessage("Description")
 			</div>
 		</div>
@@ -42,15 +43,19 @@
 		</div>
 		<div class="mb-3 row">
 			<label for="ZipCode" class="col-sm-2 col-form-label"><b>Reserve Price: *</b></label>
-			<div class="col-sm-10">
-				<input type="number" min="1" maxlength="10" class="form-control" id="price" name="reserveprice">
-				@Html.ValidationMessage("reserveprice")
+			<div class="col">
+				<div class="input-group">
+					<span class="input-group-text">NOK</span>
+						<input type="number" class="form-control" name="ReservePrice">
+					<span class="input-group-text">.00</span>
+				</div>
+				<p>@Html.ValidationMessage("reserveprice")</p>
 			</div>
 		</div>
 		<div class="row">
 			<div class="col">
 				<input type="file" class="btn btn-primary" accept=".png, image/x-png" name="Images" multiple>
-			</div>	
+			</div>
 		</div>
 		<div class="row mt-2">
 			<div class="col">

@@ -2,19 +2,26 @@
 @model AuctionWebsite.Pages.AuctionModel
 @using Database
 @using Helpers
-
+@{
+	ViewData["Title"] = "Auction";
+}
 <div class="border border-dark m-2 p-2">
 
 	<div class=" container">
 		<div class="row">
 			<div class="col">
 				<b>Tittle: </b><span>@Model.Auction.Title </span><br />
-				<b>Category: </b><span>@Model.Auction.Category</span><br />
+				<b>Category: </b><span>@Model.Auction.Category.Name</span><br />
 				<b>Description: </b><span>@Model.Auction.Description</span><br />
-				<b>Highest bid: </b><span>@Model.Auction.MaxBid</span><br />
+				@if(Model.Auction.MaxBid != null)
+				{
+					<b>Highest bid: </b>
+					<span>@Model.Auction.MaxBid NOK</span>
+					<br />
+				}
 				<b>Number of bids: </b><span>@Model.Auction.Bids.Count</span><br />
 				<b>Users: </b><span>@Model.Auction.User.Name</span><br />
-				<b>Reserve price:</b><span>@Model.Auction.ReservePrice</span><br />
+				<b>Reserve price:</b><span>@Model.Auction.ReservePrice NOK</span><br />
 				@if (Model.Auction.Winner != null)
 				{
 					<b>Auction Winner:</b>
@@ -87,7 +94,7 @@
 			<div class="row">
 				<p><b>@bid.User?.Username</b></p>
 				<div class="col">
-					<p>@bid.Amount</p>
+					<p>@bid.Amount NOK</p>
 				</div>
 			</div>
 		</div>
@@ -103,10 +110,14 @@
 				</div>
 				<div class="row">
 					<label class="col-1 col-form-label"><b>Bid:</b></label>
-					<div class="col-3 me-auto">
-						<input type="text" class="form-control" name="Amount">
+					<div class="col">
+						<div class="input-group">
+						<span class="input-group-text">NOK</span>
+							<input type="text" class="form-control" name="Amount">
+						<span class="input-group-text">.00</span>
+						</div>
+						@Html.ValidationMessage("Amount")
 					</div>
-					@Html.ValidationMessage("Amount")
 				</div>
 				<div class="col-auto">
 					<button type="submit" class="btn btn-primary">Submit</button>

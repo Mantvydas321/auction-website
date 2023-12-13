@@ -27,6 +27,7 @@ public class WonAuctionsModel : _AuctionListModel
         }
 
         Auctions = _services.GetAllByWinnerId(user.Id);
+        Categories = _services.GetAllCategories();
         return Page();
     }
 }

@@ -16,10 +16,6 @@ public class AuctionEntityConfig : IEntityTypeConfiguration<AuctionEntity>
             .HasMaxLength(100)
             .IsRequired();
 
-        builder.Property(x => x.Category)
-            .HasMaxLength(200)
-            .IsRequired();
-
         builder.Property(x => x.Description)
             .IsRequired();
 
@@ -50,5 +46,12 @@ public class AuctionEntityConfig : IEntityTypeConfiguration<AuctionEntity>
             .HasForeignKey(e => e.WinnerId)
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);
-    }
+
+		builder
+	        .HasOne<CategoryEntity>(e => e.Category)
+	        .WithMany(e => e.Auctions)
+	        .HasForeignKey(e => e.CategoryId)
+	        .OnDelete(DeleteBehavior.Restrict)
+	        .IsRequired(true);
+	}
 }

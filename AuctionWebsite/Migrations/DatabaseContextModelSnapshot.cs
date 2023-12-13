@@ -30,8 +30,7 @@ namespace AuctionWebsite.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int?>("Id"));
 
-                    b.Property<int>("Category")
-                        .HasMaxLength(200)
+                    b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
                     b.Property<string>("Description")
@@ -60,6 +59,8 @@ namespace AuctionWebsite.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
 
                     b.HasIndex("UserId");
 
@@ -93,6 +94,24 @@ namespace AuctionWebsite.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Bids");
+                });
+
+            modelBuilder.Entity("AuctionWebsite.Database.CategoryEntity", b =>
+                {
+                    b.Property<int?>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int?>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
                 });
 
             modelBuilder.Entity("AuctionWebsite.Database.ImageEntity", b =>
@@ -169,6 +188,12 @@ namespace AuctionWebsite.Migrations
 
             modelBuilder.Entity("AuctionWebsite.Database.AuctionEntity", b =>
                 {
+                    b.HasOne("AuctionWebsite.Database.CategoryEntity", "Category")
+                        .WithMany("Auctions")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("AuctionWebsite.Database.UserEntity", "User")
                         .WithMany("Auctions")
                         .HasForeignKey("UserId")
@@ -179,6 +204,8 @@ namespace AuctionWebsite.Migrations
                         .WithMany("WonAuctions")
                         .HasForeignKey("WinnerId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Category");
 
                     b.Navigation("User");
 
@@ -228,6 +255,11 @@ namespace AuctionWebsite.Migrations
                     b.Navigation("Bids");
 
                     b.Navigation("Images");
+                });
+
+            modelBuilder.Entity("AuctionWebsite.Database.CategoryEntity", b =>
+                {
+                    b.Navigation("Auctions");
                 });
 
             modelBuilder.Entity("AuctionWebsite.Database.UserEntity", b =>

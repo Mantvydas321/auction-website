@@ -1,5 +1,6 @@
 ﻿using AuctionWebsite.Database;
 using Microsoft.EntityFrameworkCore;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace AuctionWebsite.Services;
 
@@ -22,17 +23,18 @@ public class AuctionServices : IAuctionServices
 			.Include(e => e.User)
 			.Include(e => e.Winner)
 			.Include(e => e.Images)
+			.Include(e => e.Category)
 			.Include(e => e.Bids!)
 			.ThenInclude(e => e.User)
 			.FirstOrDefault(a => a.Id == id);
 	}
 
-	public AuctionEntity Create(string title, int category, string description, DateTime endtime, decimal reservePrice, int userId, List<byte[]> images)
+	public AuctionEntity Create(string title, int categoryId, string description, DateTime endtime, decimal reservePrice, int userId, List<byte[]> images)
 	{
 		AuctionEntity entity = new AuctionEntity()
 		{
 			Title = title,
-			Category = category,
+			CategoryId = categoryId,
 			Description = description,
 			EndTime = endtime,
 			ReservePrice = reservePrice,
@@ -69,11 +71,12 @@ public class AuctionServices : IAuctionServices
 			.Include(e => e.Winner)
 			.Include(e => e.Bids)
 			.Include(e => e.Images)
+			.Include(e => e.Category)
 			.AsQueryable();
 
 		if (categoryId != null)
 		{
-			query = query.Where(e => e.Category == categoryId);
+			query = query.Where(e => e.CategoryId == categoryId);
 		}
 
 		return query.ToList();
@@ -87,12 +90,13 @@ public class AuctionServices : IAuctionServices
 			.Include(e => e.User)
 			.Include(e => e.Bids)
 			.Include(e => e.Images)
+			.Include(e => e.Category)
 			.Where(e => e.UserId == userId)
 			.AsQueryable();
 
 		if (categoryId != null)
 		{
-			query = query.Where(e => e.Category == categoryId);
+			query = query.Where(e => e.CategoryId == categoryId);
 		}
 
 		return query.ToList();
@@ -131,17 +135,24 @@ public class AuctionServices : IAuctionServices
 
 	public List<AuctionEntity> GetAllByWinnerId(int winnerId)
 	{
-		var query = _context.Auctions
+		return _context.Auctions
 			.AsNoTracking()
 			.AsSplitQuery()
 			.Include(e => e.User)
 			.Include(e => e.Winner)
 			.Include(e => e.Bids)
 			.Include(e => e.Images)
+			.Include(e => e.Category)
 			.Where(e => e.WinnerId  == winnerId)
-			.AsQueryable();
+			.ToList();
+	}
 
-
-		return query.ToList();
+	public List<CategoryEntity> GetAllCategories()
+	{
+		return _context.Categories
+			.AsNoTracking()
+			.AsSplitQuery()
+			.ToList();
+		
 	}
 }

@@ -11,7 +11,7 @@ public class NewAuctionModel : PageModel
 	private ILogger<NewAuctionModel> _logger;
 	private IAuctionServices _auctionServices;
 	private IUserService _userService;
-	public Dictionary<int, string> CategoriesDict => Categories.All;
+
 
 	public NewAuctionModel(ILogger<NewAuctionModel> logger, IAuctionServices auctionServices, IUserService userService)
 	{
@@ -43,8 +43,16 @@ public class NewAuctionModel : PageModel
 	[BindProperty]
 	public List<IFormFile>? Images { get; set; }
 
+	public List<CategoryEntity> Categories { get; set; }
+
+	public void OnGet()
+	{
+		Categories = _auctionServices.GetAllCategories();
+	}
+
 	public async Task<IActionResult> OnPostAsync()
 	{
+		Categories = _auctionServices.GetAllCategories();
 		if (!ModelState.IsValid)
 		{
 			return Page();
