@@ -1,0 +1,143 @@
+﻿@page "/auction/{id}"
+@model AuctionWebsite.Pages.AuctionModel
+@using Database
+@using Helpers
+@{
+	ViewData["Title"] = "Auction";
+}
+<div class="border border-dark m-2 p-2">
+
+	<div class=" container">
+		<div class="row">
+			<div class="col">
+				<b>Tittle: </b><span>@Model.Auction.Title </span><br />
+				<b>Category: </b><span>@Model.Auction.Category.Name</span><br />
+				<b>Description: </b><span>@Model.Auction.Description</span><br />
+				@if(Model.Auction.MaxBid != null)
+				{
+					<b>Highest bid: </b>
+					<span>@Model.Auction.MaxBid NOK</span>
+					<br />
+				}
+				<b>Number of bids: </b><span>@Model.Auction.Bids.Count</span><br />
+				<b>Users: </b><span>@Model.Auction.User.Name</span><br />
+				<b>Reserve price:</b><span>@Model.Auction.ReservePrice NOK</span><br />
+				@if (Model.Auction.Winner != null)
+				{
+					<b>Auction Winner:</b>
+
+					<span>@Model.Auction.Winner.Name</span>
+
+					<br />
+				}
+				<div class="auction-time">
+					<div class="hidden">@Util.ToJsTimestamp(Model.Auction.EndTime)</div>
+					<b>Ends in: </b><span class="auction-counter">N/A</span>
+				</div>
+			</div>
+			@if (Model.Auction.Images.Count > 0)
+			{
+				<div id="carousel" class="col carousel slide carousel-dark" data-bs-interval="false">
+					<div class="carousel-inner">
+						@foreach (var imageEntry in IndexedEntry<ImageEntity>.IndexList(Model.Auction.Images))
+						{
+							<div class='@Util.AppendActive("col carousel-item", imageEntry.Index == 0)'>
+								<img class="d-block w-100 image" src="/image/@imageEntry.Value.Id" />
+							</div>
+						}
+					</div>
+					<button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+						<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+						<span class="visually-hidden">Previous</span>
+					</button>
+					<button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+						<span class="carousel-control-next-icon" aria-hidden="true"></span>
+						<span class="visually-hidden">Next</span>
+					</button>
+				</div>
+			}
+		</div>
+	</div>
+</div>
+@if (Model.UserSession.Id == Model.Auction.WinnerId)
+{
+	<div class="border border-dark m-2 p-2">
+		<div class="row">
+			<p><b>Seller contact details</b></p>
+			<div class="col">
+				<p><b>Name:</b>@Model.Auction.User.Name</p>
+				<p><b>Email:</b>@Model.Auction.User.Email</p>
+				<p><b>Phone number:</b>@Model.Auction.User.PhoneNumber</p>
+			</div>
+		</div>
+	</div>
+
+}
+@if (Model.UserSession.Id == Model.Auction.UserId && Model.Auction.Winner != null)
+{
+	<div class="border border-dark m-2 p-2">
+		<div class="row">
+			<p><b>Buyer contact details</b></p>
+			<div class="col">
+				<p><b>Name:</b>@Model.Auction.Winner.Name</p>
+				<p><b>Email:</b>@Model.Auction.Winner.Email</p>
+				<p><b>Phone number:</b>@Model.Auction.Winner.PhoneNumber</p>
+			</div>
+		</div>
+	</div>
+}
+@if (Model.Auction.Status == AuctionStatus.InProgress)
+{
+	@foreach (var bid in Model.Auction.Bids)
+	{
+		<div class="border border-dark m-2 p-2">
+			<div class="row">
+				<p><b>@bid.User?.Username</b></p>
+				<div class="col">
+					<p>@bid.Amount NOK</p>
+				</div>
+			</div>
+		</div>
+	}
+
+	<form method="post">
+		<div class="border border-dark m-2 p-2">
+			<div class="container">
+				<div class="row">
+					<div class="col">
+						<p><b>Place Bid</b></p>
+					</div>
+				</div>
+				<div class="row">
+					<label class="col-1 col-form-label"><b>Bid:</b></label>
+					<div class="col">
+						<div class="input-group">
+						<span class="input-group-text">NOK</span>
+							<input type="text" class="form-control" name="Amount">
+						<span class="input-group-text">.00</span>
+						</div>
+						@Html.ValidationMessage("Amount")
+					</div>
+				</div>
+				<div class="col-auto">
+					<button type="submit" class="btn btn-primary">Submit</button>
+					@Html.ValidationMessage("Time")
+				</div>
+			</div>
+		</div>
+	</form>
+}
+else
+{
+	@foreach (var bid in Model.Auction.Bids)
+	{
+		<div class="border border-dark m-2 p-2">
+			<div class="row">
+				<p><b>@bid.User?.Username</b></p>
+				<div class="col">
+					<p>@bid.Amount</p>
+				</div>
+			</div>
+		</div>
+	}
+}

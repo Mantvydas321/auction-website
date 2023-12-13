@@ -1,0 +1,6 @@
+﻿@page "/myauctions"
+@model AuctionWebsite.Pages.MyAuctionsModel
+@{
+	ViewData["Title"] = "My Auctions";
+}
+@await Html.PartialAsync("Shared/_AuctionList.cshtml", Model)

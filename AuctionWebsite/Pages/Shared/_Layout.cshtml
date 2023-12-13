@@ -1,0 +1,119 @@
+﻿@using AuctionWebsite.Services;
+@inject IUserService userService
+@inject IHttpContextAccessor contextAccessor
+@{
+	var user = userService.GetCurrentUserSession();
+	string Username()
+	{
+		if (user != null)
+		{
+			return user.Name!;
+		}
+		else
+		{
+			return "Login";
+		}
+	}
+	string selectedPageValue;
+	string requestPath = contextAccessor.HttpContext.Request.Path;
+	if (requestPath == "/")
+	{
+		selectedPageValue = "/";
+	}
+	else if (requestPath == "/myauctions")
+	{
+		selectedPageValue = "/myauctions";
+	}
+	else
+	{
+		selectedPageValue = "/wonauctions";
+	}
+
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"] - AuctionWebsite</title>
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/AuctionWebsite.styles.css" asp-append-version="true" />
+</head>
+<body>
+	<header>
+		<nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3" style="background-color: #CEE741">
+			<div class="container">
+				<div class="row navbar-row">
+					<div class="col select-box">
+						<a class="navbar-brand" href="/">
+							<img src="~/BidBayLogo.png" class="img" width="60">
+							BidBay
+						</a>
+					</div>
+					<div class="col-2 select-box">
+						<select class="form-select" id="selectPage" asp-for="@selectedPageValue" onchange="redirect()">
+							<option value="/">Auctions</option>
+							<option value="/myauctions">My Auctions</option>
+							<option value="/wonauctions">Won Auctions</option>
+						</select>
+					</div>
+					<div class="col userdropdown-container">
+						<ul class="navbar-nav ms-auto">
+							<li class="nav-item dropdown">
+								<a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+									@Username()
+								</a>
+
+								<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+									@if (user != null)
+									{
+										<li><a class="dropdown-item" href="/logout">logout</a></li>
+									}
+									else
+									{
+										<li><a class="dropdown-item" href="/login">Login</a></li>
+										<li><a class="dropdown-item" href="/register">Register</a></li>
+									}
+								</ul>
+							</li>
+						</ul>
+						<img src="~/UserImageProfile.png" height="50" class="me-3" />
+					</div>
+				</div>
+			</div>
+
+
+		</nav>
+	</header>
+	<div class="container">
+		<main role="main" class="pb-3">
+			@RenderBody()
+		</main>
+	</div>
+
+	<footer class="border-top footer text-muted">
+		<div class="container">
+			&copy; 2023 - AuctionWebsite - <a asp-area="" asp-page="/Privacy">Privacy</a>
+		</div>
+	</footer>
+
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="~/js/site.js" asp-append-version="true"></script>
+
+	<script>
+		function redirect() {
+			// Get the selected value from the select box
+			var selectedPage = document.getElementById("selectPage").value;
+
+			// Redirect to the selected page
+			if (selectedPage) {
+				window.location.href = selectedPage;
+			}
+		}
+	</script>
+
+	@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

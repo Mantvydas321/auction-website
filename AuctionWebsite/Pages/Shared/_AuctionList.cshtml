@@ -1,0 +1,73 @@
+﻿@model _AuctionListModel
+@using Database
+@using Helpers
+<div class="container">
+	<form method="get">
+		<div class="row">
+			<div class="col">
+				<a href="/newauction" class="btn btn-primary">New auction</a>
+			</div>
+			<div class="col-3">
+				<select class="form-select" aria-label="Default select example" name="CategoryId" asp-for="@Model.CategoryId" onchange="this.form.submit()">
+					<option selected>Categories</option>
+					@foreach (var category in Model.Categories)
+					{
+						<option value="@category.Id">@category.Name</option>
+					}
+				</select>
+			</div>
+		</div>
+	</form>
+
+
+</div>
+<div class="container overflow-hidden">
+	@foreach (var auctionEntry in IndexedEntry<AuctionEntity>.IndexList(Model.Auctions))
+	{
+
+		<div class="row border border-dark my-3 p-2 auction-row" >
+			<div class="col" onclick="location.href='/auction/@auctionEntry.Value.Id';">
+				<b>Tittle: </b><span>@auctionEntry.Value.Title</span><br />
+				<b>Category: </b><span>@auctionEntry.Value.Category?.Name</span><br />
+				<b>Description: </b><span>@auctionEntry.Value.Description</span><br />
+				<b>Highest bid: </b><span>@auctionEntry.Value.MaxBid NOK</span><br />
+				<b>Number of bids: </b><span>@auctionEntry.Value.Bids.Count</span><br />
+				<b>User: </b><span>@auctionEntry.Value.User?.Name</span><br />
+				<b>Reserve price: </b><span>@auctionEntry.Value.ReservePrice NOK</span><br />
+				@if(auctionEntry.Value.Winner != null)
+				{
+					<b>Auction winner: </b>
+
+					<span>@auctionEntry.Value.Winner.Name</span>
+
+					<br />
+				}
+				<div class="auction-time">
+					<div class="hidden">@Util.ToJsTimestamp(auctionEntry.Value.EndTime)</div>
+					<b>Ends in: </b><span class="auction-counter">N/A</span>
+				</div>
+			</div>
+			@if (auctionEntry.Value.Images.Count > 0)
+			{
+				<div id="carousel-@auctionEntry.Index" class="col carousel slide carousel-dark" data-bs-interval="false">
+					<div class="carousel-inner">
+						@foreach (var imageEntry in IndexedEntry<ImageEntity>.IndexList(auctionEntry.Value.Images))
+						{
+							<div class='@Util.AppendActive("col carousel-item", imageEntry.Index == 0)'>
+								<img class="d-block w-100 image" src="/image/@imageEntry.Value.Id" />
+							</div>
+						}
+					</div>
+					<button class="carousel-control-prev" type="button" data-bs-target="#carousel-@auctionEntry.Index" data-bs-slide="prev">
+						<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+						<span class="visually-hidden">Previous</span>
+					</button>
+					<button class="carousel-control-next" type="button" data-bs-target="#carousel-@auctionEntry.Index" data-bs-slide="next">
+						<span class="carousel-control-next-icon" aria-hidden="true"></span>
+						<span class="visually-hidden">Next</span>
+					</button>
+				</div>
+			}
+		</div>
+	}
+</div>
