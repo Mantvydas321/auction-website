@@ -22,30 +22,31 @@ public class RegisterModel : PageModel
 	[Required]
 	[MinLength(8)]
 	[MaxLength(16)]
-	public string Username { get; set; }
+	public string? Username { get; set; }
 
 	[BindProperty]
 	[Required]
 	[MinLength(8)]
 	[MaxLength(16)]
-	public string Password { get; set; }
+	public string? Password { get; set; }
 
 	[BindProperty]
 	[Required]
 	[MinLength(1)]
 	[MaxLength(50)]
-	public string Name { get; set; }
+	public string? Name { get; set; }
 
 	[BindProperty]
 	[Required]
 	[EmailAddress]
-	public string Email { get; set; }
+	[MaxLength(100)]
+	public string? Email { get; set; }
 
 	[BindProperty]
 	[Required]
 	[MinLength(8)]
 	[MaxLength(9)]
-	public string PhoneNumber { get; set; }
+	public string? PhoneNumber { get; set; }
 
 	public async Task<IActionResult> OnPostAsync()
 	{
@@ -53,8 +54,13 @@ public class RegisterModel : PageModel
 		{
 			return Page();
 		}
-		UserEntity user = _service.CreateUser(Username, Password, Name, Email, PhoneNumber);
 
+		if(Username == null || Password == null || Name == null || Email == null || PhoneNumber == null)
+		{
+			return BadRequest();
+		}
+		
+		UserEntity user = _service.CreateUser(Username, Password, Name, Email, PhoneNumber);
 		await _service.Login(user);
 		return Redirect("/");
 	}

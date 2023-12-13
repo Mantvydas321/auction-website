@@ -8,33 +8,18 @@ namespace AuctionWebsite.Services;
 public class UserService : IUserService
 {
 	private readonly DatabaseContext _context;
-	private readonly string _pepper;
 	private readonly IHttpContextAccessor _contextAccessor;
+	private readonly string _pepper;
 
 	public UserService(DatabaseContext context, IConfiguration configuration, IHttpContextAccessor contextAccessor)
 	{
 		_context = context;
-		_pepper = configuration["DatabasePepper"];
 		_contextAccessor = contextAccessor;
+		_pepper = configuration["DatabasePepper"];
 	}
 	public string Pepper => _pepper;
 
-	public UserEntity? GetCurrentUser()
-	{
-		ClaimsPrincipal? user = _contextAccessor.HttpContext?.User;
-		if (user == null) return null;
-
-		string? nameIdentifier = user.Claims.FirstOrDefault(e => e.Type == ClaimTypes.NameIdentifier)?.Value;
-		if (nameIdentifier == null) return null;
-
-		if (!int.TryParse(nameIdentifier, out var id))
-		{
-			return null;
-		}
-
-		return GetUserById(id);
-	}
-	public async Task Login(UserEntity user)
+	public Task Login(UserEntity user)
 	{
 		var claims = new List<Claim>()
 		{
@@ -46,7 +31,7 @@ public class UserService : IUserService
 
 		var claimsIdentity = new ClaimsIdentity(claims, "Cookie");
 
-		await _contextAccessor.HttpContext!.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
+		return _contextAccessor.HttpContext!.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
 	}
 	public UserSession? GetCurrentUserSession()
 	{
@@ -58,7 +43,6 @@ public class UserService : IUserService
 		string username = user.Claims.First(e => e.Type == ClaimTypes.Name).Value;
 		string givenName = user.Claims.First(e => e.Type == ClaimTypes.GivenName).Value;
 		string email = user.Claims.First(e => e.Type == ClaimTypes.Email).Value;
-
 
 		return new UserSession()
 		{

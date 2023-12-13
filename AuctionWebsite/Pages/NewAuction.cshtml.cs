@@ -11,7 +11,7 @@ public class NewAuctionModel : PageModel
 	private ILogger<NewAuctionModel> _logger;
 	private IAuctionServices _auctionServices;
 	private IUserService _userService;
-	public Dictionary<int, string> CategoriesDict { get { return Categories.All; } }
+	public Dictionary<int, string> CategoriesDict => Categories.All;
 
 	public NewAuctionModel(ILogger<NewAuctionModel> logger, IAuctionServices auctionServices, IUserService userService)
 	{
@@ -22,40 +22,45 @@ public class NewAuctionModel : PageModel
 
 	[BindProperty]
 	[Required]
-	public string Title { get; set; }
+	public string? Title { get; set; }
 
 	[BindProperty]
 	[Required]
-	public int Category { get; set; }
+	public int? Category { get; set; }
 
 	[BindProperty]
 	[Required]
-	public string Description { get; set; }
+	public string? Description { get; set; }
 
 	[BindProperty]
 	[Required]
-	public DateTime EndTime { get; set; }
+	public DateTime? EndTime { get; set; }
 
 	[BindProperty]
 	[Required]
-	public decimal ReservePrice { get; set; }
+	public decimal? ReservePrice { get; set; }
 
 	[BindProperty]
-	public List<IFormFile> Images { get; set; }
+	public List<IFormFile>? Images { get; set; }
+
 	public async Task<IActionResult> OnPostAsync()
 	{
 		if (!ModelState.IsValid)
 		{
-			_logger.LogError("invalid");
-			foreach (var error in ModelState.Values)
-			{
-				foreach (var item in error.Errors)
-				{
-					_logger.LogInformation(item.ErrorMessage);
-				}
-			}
 			return Page();
 		}
+
+		var user = _userService.GetCurrentUserSession();
+		if (user == null)
+		{
+			return BadRequest();
+		}
+		
+		if (Title == null || Category == null || Description == null || EndTime == null || ReservePrice == null || Images == null)
+		{
+			return BadRequest();
+		}
+		
 		List<byte[]> imageList = new List<byte[]>();
 		foreach (var image in Images)
 		{
@@ -64,9 +69,8 @@ public class NewAuctionModel : PageModel
 			byte[] imageData = stream.ToArray();
 			imageList.Add(imageData);
 		}
-		_logger.LogInformation("images newAuction {}", Images.Count);
-		int userId = _userService.GetCurrentUserSession().Id;
-		var auction = _auctionServices.Create(Title, Category, Description, EndTime, ReservePrice, userId, imageList);
+		
+		var auction = _auctionServices.Create(Title, (int)Category, Description, (DateTime)EndTime, (decimal)ReservePrice, user.Id, imageList);
 		return Redirect("/auction/" + auction.Id);
 	}
 }

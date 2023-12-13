@@ -6,20 +6,27 @@ namespace AuctionWebsite.Pages;
 
 public class WonAuctionsModel : _AuctionListModel
 {
-	private readonly IAuctionServices _services;
-	private readonly IUserService _userService;
-	[FromQuery(Name = "CategoryId")]
-	public override int? CategoryId { get; set; }
+    private readonly IAuctionServices _services;
+    private readonly IUserService _userService;
 
-	public WonAuctionsModel(IAuctionServices services)
-	{
-		_services = services;
-	}
+    [FromQuery(Name = "CategoryId")]
+    public override int? CategoryId { get; set; }
 
-	public void OnGet()
+    public WonAuctionsModel(IAuctionServices services, IUserService userService)
     {
-		int userId = _userService.GetCurrentUserSession().Id;
-		Auctions = _services.GetAllByWinnerId(userId);
+        _services = services;
+        _userService = userService;
+    }
 
-	}
+    public IActionResult OnGet()
+    {
+        var user = _userService.GetCurrentUserSession();
+        if (user == null)
+        {
+            return BadRequest();
+        }
+
+        Auctions = _services.GetAllByWinnerId(user.Id);
+        return Page();
+    }
 }
